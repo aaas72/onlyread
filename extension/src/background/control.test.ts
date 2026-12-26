@@ -34,6 +34,7 @@ describe('dev control channel', () => {
 
     for (const bad of ['https://example.com/sink', 'http://evil.localhost.example', 'file:///tmp/sink', 'not a url', null, undefined]) {
       control.configure(bad);
+      expect(vi.getTimerCount()).toBe(0);
       await vi.advanceTimersByTimeAsync(6000);
     }
 
