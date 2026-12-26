@@ -94,7 +94,7 @@ describe('dev control channel', () => {
     storage = createChromeStorageMock({ controlInstanceId: 'inst42' });
     vi.stubGlobal('chrome', storage.chrome);
 
-    const handler = vi.fn(async (cmd: { type: string; value?: number }) => ({ applied: cmd.type, value: cmd.value }));
+    const handler = vi.fn(async (cmd: { type: string; [k: string]: unknown }) => ({ applied: cmd.type, value: cmd.value }));
     fetchMock
       .mockResolvedValueOnce(new Response(JSON.stringify({ id: 7, command: { type: 'setMode', value: 2 } }), { status: 200 }))
       .mockResolvedValueOnce(new Response('', { status: 200 }));
