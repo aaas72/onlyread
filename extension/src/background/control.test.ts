@@ -49,12 +49,12 @@ describe('dev control channel', () => {
     control.configure('http://localhost:4321/some/path');
     await vi.advanceTimersByTimeAsync(2000);
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(String(fetchMock.mock.calls[0][0])).toMatch(/^http:\/\/localhost:4321\/__control\/next\?/);
+    expect(String(fetchMock.mock.calls[0]![0])).toMatch(/^http:\/\/localhost:4321\/__control\/next\?/);
 
     control.configure('http://127.0.0.1:9876/sink');
     await vi.advanceTimersByTimeAsync(2000);
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(String(fetchMock.mock.calls[1][0])).toMatch(/^http:\/\/127\.0\.0\.1:9876\/__control\/next\?/);
+    expect(String(fetchMock.mock.calls[1]![0])).toMatch(/^http:\/\/127\.0\.0\.1:9876\/__control\/next\?/);
   });
 
   it('does not fetch when no handler is registered', async () => {
@@ -155,15 +155,15 @@ describe('dev control channel', () => {
     expect(typeof generated).toBe('string');
     expect(generated.length).toBeGreaterThan(0);
 
-    const firstUrl = new URL(String(fetchMock.mock.calls[0][0]));
+    const firstUrl = new URL(String(fetchMock.mock.calls[0]![0]));
     expect(firstUrl.searchParams.get('instance')).toBe(generated);
     expect(firstUrl.searchParams.get('label')).toBe('profile A & B/1');
-    expect(String(fetchMock.mock.calls[0][0])).toContain('label=profile%20A%20%26%20B%2F1');
+    expect(String(fetchMock.mock.calls[0]![0])).toContain('label=profile%20A%20%26%20B%2F1');
 
     // Second tick reuses the same instance id without calling storage.set again.
     await vi.advanceTimersByTimeAsync(2000);
     expect(storage.set).toHaveBeenCalledTimes(1);
-    const secondUrl = new URL(String(fetchMock.mock.calls[1][0]));
+    const secondUrl = new URL(String(fetchMock.mock.calls[1]![0]));
     expect(secondUrl.searchParams.get('instance')).toBe(generated);
   });
 
